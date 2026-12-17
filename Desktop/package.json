@@ -1,0 +1,52 @@
+
+{
+  "name": "al-harmain-khushbo-mahal",
+  "version": "1.0.0",
+  "description": "Al-Harmain Khushbo Mahal Desktop POS",
+  "main": "main.js",
+  "author": "Al-Harmain Khushbo Mahal",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.alharmain.khushbomahal",
+    "productName": "Al-Harmain Khushbo Mahal",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend/dist/AlHarmainBackend",
+        "to": "backend"
+      },
+      {
+        "from": "../frontend/dist",
+        "to": "frontend_dist"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Al-Harmain Khushbo Mahal",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
